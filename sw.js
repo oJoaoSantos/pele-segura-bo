@@ -1,6 +1,6 @@
 // Service worker: guarda tudo em cache na primeira abertura para funcionar
 // sem internet. Mudar VERSAO sempre que se publica uma alteração.
-const VERSAO = 'psbo-v1.0.5';
+const VERSAO = 'psbo-v1.0.6';
 const DESENVOLVIMENTO = ['localhost', '127.0.0.1'].includes(location.hostname);
 const FONTES_CSS = 'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap';
 

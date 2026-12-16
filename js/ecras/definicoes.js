@@ -4,12 +4,12 @@ import { esc } from '../util.js';
 import { gerarDadosExemplo } from '../dados-exemplo.js';
 
 export default {
-  tab: 'inicio',
+  tab: 'definicoes',
   largura: 'estreita',
   render(ctx) {
     const { config, prefs } = ctx;
     const opt = (lista, v) => lista.map(([k, t]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
-    return `${cabecalho(ctx, { titulo: 'Sala e perfil', sub: 'Definições deste dispositivo' })}
+    return `${cabecalho(ctx, { titulo: 'Definições', sub: 'Sala, perfil e aspeto deste dispositivo' })}
       <div class="card">
         <label class="campo" for="sala">Sala operatória</label>
         <select id="sala">${opt(config.salas.map((s) => [s, s]), prefs.sala)}</select>

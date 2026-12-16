@@ -77,6 +77,7 @@ function desenharTabs(ecra) {
   const tabs = [
     ['inicio', 'Início'], ['preparar', 'Preparar'], ['registos', 'Registos'], ['protocolo', 'Protocolo'],
     ...(ctx.prefs.perfil === 'elo' ? [['painel', 'Painel']] : []),
+    ['definicoes', 'Definições'],
   ];
   // Só redesenha quando muda o separador ativo (a animação da "pílula" não se repete).
   const chave = `${ecra.tab}|${ctx.prefs.perfil}`;

@@ -19,7 +19,7 @@ Aplicação web (PWA) de apoio à antissepsia da pele no Bloco Operatório. É u
 | 8 · Painel | Indicadores do plano face à linha de base e à meta ≥ 90% (perfil "Elo de ligação") |
 | 9 · Protocolo | Tabela de decisão completa, técnica, fogo, fontes e aviso legal |
 
-O perfil e a sala do dispositivo mudam-se em **Início → Sala e perfil**. No mesmo sítio podem carregar-se **dados de exemplo** (simulados) para apresentar o painel.
+O perfil e a sala do dispositivo mudam-se no separador **Definições**. No mesmo sítio podem carregar-se **dados de exemplo** (simulados) para apresentar o painel.
 
 ## Correr no computador
 

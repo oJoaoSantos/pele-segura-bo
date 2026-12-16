@@ -49,7 +49,6 @@ export default {
 
     return `${cabecalho(ctx, {
         titulo: 'Pele Segura BO', sub: 'O antissético certo, no local certo, no tempo certo', logo: true,
-        direita: '<a class="lnk" href="#/definicoes">Sala e perfil</a>',
       })}
       ${principal}
       <div class="duas">
