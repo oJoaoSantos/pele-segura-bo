@@ -20,10 +20,10 @@ export default {
         sub: `${mmss(totalSeg(p.timer))} de ${a.tipoTempo === 'secagem' ? 'secagem natural' : 'contacto'} · ${esc(a.curto)}`, passo: 3,
       })}
       <div class="ok" role="alert">Pele seca<br>Pode aplicar os campos</div>
-      <section class="card" aria-labelledby="t-voz"><h2 id="t-voz">Confirmar em voz alta</h2>${caixas}</section>
-      <button type="button" class="btn g" data-acao="confirmar" data-foco="confirmar" ${pronto ? '' : 'disabled aria-describedby="dica-conf"'}>Confirmado em equipa</button>
-      ${pronto ? '' : `<p id="dica-conf" class="vazio">${fim ? 'Marque os três pontos depois de os confirmar em voz alta.' : 'Disponível no fim do tempo.'}</p>`}
-      <button type="button" class="btn s" data-acao="humida">Ainda húmida · +1 min</button>
+      <div class="duas"><section class="card" aria-labelledby="t-voz"><h2 id="t-voz">Confirmar em voz alta</h2>${caixas}</section>
+      <div><button type="button" class="btn g" data-acao="confirmar" ${pronto ? '' : 'disabled aria-describedby="dica-conf"'}>Confirmado em equipa</button>
+      <p id="dica-conf" class="vazio"${pronto ? ' hidden' : ''}>${fim ? 'Marque os três pontos depois de os confirmar em voz alta.' : 'Disponível no fim do tempo.'}</p>
+      <button type="button" class="btn s" data-acao="humida">Ainda húmida · +1 min</button></div></div>
       ${RODAPE}`;
   },
   montar(el, ctx) {
@@ -37,8 +37,13 @@ export default {
       const i = Number(b.dataset.caixa.slice(1));
       p.verbal[i] = !p.verbal[i];
       ctx.guardarPrep(p);
-      b.dataset.foco = b.dataset.caixa;
-      ctx.recarregar();
+      // Atualiza no próprio ecrã (sem redesenhar), para a animação ficar só nesta caixa.
+      b.setAttribute('aria-checked', String(p.verbal[i]));
+      const pronto = terminou(p.timer) && p.verbal.every(Boolean);
+      const conf = el.querySelector('[data-acao="confirmar"]');
+      conf.disabled = !pronto;
+      el.querySelector('#dica-conf').hidden = pronto;
+      if (pronto) ctx.anunciar('Pode confirmar em equipa.');
     }));
     el.querySelector('[data-acao="confirmar"]').addEventListener('click', () => {
       const p = ctx.prep();

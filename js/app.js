@@ -4,7 +4,7 @@ import { repositorio } from './armazenamento.js';
 import { lerPreferencias, guardarPreferencias, lerPreparacao, guardarPreparacao, limparPreparacao } from './estado.js';
 import { terminou } from './temporizador.js';
 import { tocarAlarme, vibrar } from './alarme.js';
-import { ICONES } from './ui.js';
+import { ICONES, LOGO } from './ui.js';
 import { dataLocal, novoId, esc } from './util.js';
 
 import inicio from './ecras/1-inicio.js';
@@ -78,8 +78,13 @@ function desenharTabs(ecra) {
     ['inicio', 'Início'], ['preparar', 'Preparar'], ['registos', 'Registos'], ['protocolo', 'Protocolo'],
     ...(ctx.prefs.perfil === 'elo' ? [['painel', 'Painel']] : []),
   ];
-  nav.innerHTML = tabs.map(([id, nome]) =>
-    `<a href="#/${id}"${ecra.tab === id ? ' aria-current="page"' : ''}>${ICONES[id]}<span>${esc(nome)}</span></a>`).join('');
+  // Só redesenha quando muda o separador ativo (a animação da "pílula" não se repete).
+  const chave = `${ecra.tab}|${ctx.prefs.perfil}`;
+  if (nav.dataset.chave === chave) return;
+  nav.dataset.chave = chave;
+  nav.innerHTML = `<div class="marca" aria-hidden="true">${LOGO}<span>Pele Segura BO</span></div>` +
+    tabs.map(([id, nome]) =>
+      `<a href="#/${id}"${ecra.tab === id ? ' aria-current="page"' : ''}><span class="ic">${ICONES[id]}</span><span>${esc(nome)}</span></a>`).join('');
 }
 
 async function mostrar({ manterFoco = false } = {}) {
@@ -106,7 +111,9 @@ async function mostrar({ manterFoco = false } = {}) {
   limparEcra = null;
   const ecra = ROTAS[rota];
   try {
-    main.innerHTML = await ecra.render(ctx);
+    // Animação de entrada só ao mudar de ecrã, não ao atualizar o mesmo ecrã.
+    const classes = ['vista', ecra.largura ?? '', manterFoco ? '' : 'entrar'].filter(Boolean).join(' ');
+    main.innerHTML = `<div class="${classes}">${await ecra.render(ctx)}</div>`;
   } catch (e) {
     console.error(e);
     main.innerHTML = `<div class="fire" role="alert"><b>Erro ao mostrar o ecrã.</b> ${esc(e.message)}</div>`;

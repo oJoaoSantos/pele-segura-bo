@@ -1,4 +1,4 @@
-// Preferências do tablet e preparação em curso (localStorage, para sobreviver
+// Preferências do dispositivo e preparação em curso (localStorage, para sobreviver
 // a um recarregamento da página a meio da secagem).
 
 const K_PREF = 'psbo-preferencias';

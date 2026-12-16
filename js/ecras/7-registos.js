@@ -6,6 +6,7 @@ import { registosParaCSV, descarregar } from '../csv.js';
 
 export default {
   tab: 'registos',
+  largura: 'estreita',
   async render(ctx) {
     const { regras, prefs } = ctx;
     const data = ctx.ui.dataRegistos ?? dataLocal();

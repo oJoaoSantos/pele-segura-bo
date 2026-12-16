@@ -75,10 +75,10 @@ export default {
         <select id="usado" data-foco="usado">${opts}</select>${dados ? tempo : ''}</div>`;
     }
 
-    return `${cab}${topo}${blocoIncendio(regras, p, dados)}${alertas}${escolha}
-      <section class="card" aria-labelledby="t-tec"><h2 id="t-tec">Como aplicar</h2>${tecnica}</section>
+    return `${cab}<div class="duas"><div>${topo}${blocoIncendio(regras, p, dados)}${alertas}${escolha}</div>
+      <div><section class="card" aria-labelledby="t-tec"><h2 id="t-tec">Como aplicar</h2>${tecnica}</section>
       <button type="button" class="btn" data-acao="aplicar" ${p.antisseticoUsado ? '' : 'disabled'}>Apliquei · iniciar ${dados?.tipoTempo === 'contacto' ? 'contagem' : 'secagem'}</button>
-      <button type="button" class="btn l" data-acao="voltar">Voltar ao local</button>
+      <button type="button" class="btn l" data-acao="voltar">Voltar ao local</button></div></div>
       ${RODAPE}`;
   },
   montar(el, ctx) {

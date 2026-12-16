@@ -19,7 +19,7 @@ Aplicação web (PWA) de apoio à antissepsia da pele no Bloco Operatório. É u
 | 8 · Painel | Indicadores do plano face à linha de base e à meta ≥ 90% (perfil "Elo de ligação") |
 | 9 · Protocolo | Tabela de decisão completa, técnica, fogo, fontes e aviso legal |
 
-O perfil e a sala do tablet mudam-se em **Início → Sala e perfil**. No mesmo sítio podem carregar-se **dados de exemplo** (simulados) para apresentar o painel.
+O perfil e a sala do dispositivo mudam-se em **Início → Sala e perfil**. No mesmo sítio podem carregar-se **dados de exemplo** (simulados) para apresentar o painel.
 
 ## Correr no computador
 
@@ -62,7 +62,7 @@ git push -u origin main
 
 Depois, em *Settings → Pages*, escolher *Deploy from a branch → main → / (root)*. O endereço fica `https://<utilizador>.github.io/pele-segura-bo/`.
 
-**Ao publicar uma alteração**, mudar `VERSAO` no início do `sw.js` (por exemplo, `psbo-v1.0.1`) para os tablets descarregarem a nova versão.
+**Ao publicar uma alteração**, mudar `VERSAO` no início do `sw.js` (por exemplo, `psbo-v1.0.1`) para os dispositivos descarregarem a nova versão.
 
 ## Rever as regras clínicas (GCL-PPCIRA)
 
@@ -81,7 +81,7 @@ As salas, as especialidades, a meta, a linha de base e os lembretes estão em [`
 ## Dados e privacidade
 
 - Não se recolhem dados identificativos do doente. O registo tem só sala, data e hora, especialidade, local, respostas de segurança, antissético, tempos, checklist, iniciais do responsável e incidente.
-- Os registos ficam **apenas no próprio tablet** (IndexedDB). Sai CSV em UTF-8 com BOM e separador `;`, que abre no Excel com acentos corretos.
+- Os registos ficam **apenas no próprio dispositivo** (IndexedDB). Sai CSV em UTF-8 com BOM e separador `;`, que abre no Excel com acentos corretos.
 - **Conforme** = antissético usado igual ao recomendado (ou a uma opção equivalente) + tempo real ≥ tempo-alvo + confirmação em equipa + checklist 6/6.
 - `js/armazenamento.js` define a interface do repositório. Um backend futuro implementa os mesmos métodos e sincroniza os registos com `sincronizado: false`.
 

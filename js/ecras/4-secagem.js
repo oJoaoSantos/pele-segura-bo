@@ -26,7 +26,7 @@ export default {
         titulo: secagem ? 'A secar' : 'Tempo de contacto',
         sub: `${esc(a.curto)} · aplicada às ${hhmm(p.horaAplicacao)} · alvo ${mmss(p.tempoAlvoSeg)}`, passo: 3,
       })}
-      <div class="card">
+      <div class="duas"><div class="card">
         <div class="ring" id="anel">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--mint)" stroke-width="10"/>
           <circle id="arco" cx="60" cy="60" r="52" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="0"/></svg>
@@ -38,8 +38,8 @@ export default {
         </div>
         <p class="vazio" id="ecra" style="text-align:center"></p>
       </div>
-      ${fogo}
-      <button type="button" class="btn l" data-acao="antes">Os campos foram aplicados antes do tempo</button>
+      <div>${fogo}
+      <button type="button" class="btn l" data-acao="antes">Os campos foram aplicados antes do tempo</button></div></div>
       ${RODAPE}`;
   },
   montar(el, ctx) {
