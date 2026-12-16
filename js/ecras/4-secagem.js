@@ -30,7 +30,7 @@ export default {
         <div class="ring" id="anel">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--mint)" stroke-width="10"/>
           <circle id="arco" cx="60" cy="60" r="52" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="0"/></svg>
-          <div class="c"><div class="t" id="tempo" role="timer" aria-label="Tempo restante">—</div><div class="st" id="estado">Não aplicar campos</div></div>
+          <div class="c"><div class="contagem" id="tempo" role="timer" aria-label="Tempo restante">—</div><div class="st" id="estado">Não aplicar campos</div></div>
         </div>
         <div class="lado">
           <button type="button" class="btn s" data-acao="pausa" data-foco="pausa">${emPausa(p.timer) ? 'Retomar' : 'Pausa'}</button>

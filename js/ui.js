@@ -32,10 +32,17 @@ export function linhaEstado(estado, titulo, detalhe = '') {
   return `<div class="li"><span class="cb ${cls}" aria-hidden="true"></span><div><span class="sr">${sr}</span>${titulo}${detalhe ? `<small>${detalhe}</small>` : ''}</div></div>`;
 }
 
+// Ícones da barra inferior: traço de 2 px (cor e espessura no CSS).
+const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
 export const ICONES = {
-  inicio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
-  preparar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 5.5 7 9.3 7 13a7 7 0 0 1-14 0c0-3.7 3-7.5 7-13z" fill="currentColor"/></svg>',
-  registos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2 9v2h8v-2zm0 4v2h8v-2z" fill="currentColor"/></svg>',
-  protocolo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7a3 3 0 0 1 1 .2V21a3 3 0 0 0-1-.2H4zM20 3h-7a3 3 0 0 0-1 .2V21a3 3 0 0 1 1-.2h7z" fill="currentColor"/></svg>',
-  painel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z" fill="currentColor"/></svg>',
+  // casa
+  inicio: svg('<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/>'),
+  // gota com visto (o mesmo símbolo do logótipo)
+  preparar: svg('<path d="M12 2.8c3.9 5 6.6 8.5 6.6 12a6.6 6.6 0 0 1-13.2 0c0-3.5 2.7-7 6.6-12z"/><path d="m9 14.8 2.1 2.1 3.9-4.4"/>'),
+  // prancheta com linhas
+  registos: svg('<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>'),
+  // livro aberto
+  protocolo: svg('<path d="M12 6.5C9.5 4.8 6.2 4.4 3 5v14c3.2-.6 6.5-.2 9 1.5 2.5-1.7 5.8-2.1 9-1.5V5c-3.2-.6-6.5-.2-9 1.5z"/><path d="M12 6.5v14"/>'),
+  // gráfico de barras
+  painel: svg('<path d="M3.5 20.5h17"/><path d="M7 17v-5M12 17V6.5M17 17v-8"/>'),
 };
