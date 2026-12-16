@@ -42,7 +42,7 @@ const W = 1050, H = 1480, t = Math.floor(760 / lado), qrPx = t * lado, qx = (W -
 const logo = `<g transform="translate(${W / 2 - 60} 60) scale(2.6)"><rect width="46" height="46" rx="12" fill="${TEAL}"/><path d="M23 9c5 7 9 12 9 17a9 9 0 0 1-18 0c0-5 4-10 9-17z" fill="#cdebe6"/><path d="M19 27l3 3 6-7" stroke="${TEAL}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const cartao = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="105mm" height="148mm">
 <title>Pele Segura BO · QR Code</title>
-<style>.a{font-family:Anton,Impact,'Arial Narrow',sans-serif}.b{font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif}</style>
+<style>.a{font-family:Anton,Impact,'Arial Narrow',sans-serif}.b{font-family:Inter,'Segoe UI',Arial,sans-serif}</style>
 <rect width="${W}" height="${H}" rx="40" fill="#dff1ee"/>
 ${logo}
 <text class="a" x="${W / 2}" y="260" font-size="64" fill="${TEAL}" text-anchor="middle">Pele Segura BO</text>

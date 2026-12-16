@@ -4,7 +4,7 @@
   --mute: #4d6b69; --line: #d4e6e3; --acc: #e8573c; --acc-ink: #b23a22; --ok: #1f9a6b;
   --warn: #fde9e4; --yel: #fff4d6; --card: #fff; --on-teal: #fff; --focus: #e8573c; --destaque: #17605e; --sombra: 0 1px 2px #0f343314, 0 4px 14px #0f34330d;
   --titulo: Anton, Impact, "Arial Narrow", sans-serif;
-  --texto: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+  --texto: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: light;
 }
 [data-tema="escuro"] {
