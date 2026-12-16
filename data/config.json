@@ -1,0 +1,34 @@
+{
+  "hospital": "Hospital X",
+  "salas": ["Sala 1", "Sala 2", "Sala 3", "Sala 4", "Sala 5", "Sala 6"],
+  "salaPorDefeito": "Sala 3",
+  "especialidades": [
+    "Cirurgia Geral",
+    "Ortopedia",
+    "Urgência",
+    "Ginecologia",
+    "Urologia",
+    "ORL",
+    "Oftalmologia",
+    "Neurocirurgia",
+    "Cirurgia Plástica e Queimados",
+    "Cirurgia Pediátrica",
+    "Outra"
+  ],
+  "metaPercentagem": 90,
+  "linhaBase": {
+    "descricao": "Diagnóstico de situação simulado (M1): 60 cirurgias observadas, 58 questionários.",
+    "secagem": 35,
+    "antisseticoAdequado": 55,
+    "registosCompletos": 28
+  },
+  "lembretes": [
+    "A secagem é natural: não abanar nem secar com compressa.",
+    "Sem acumulação de solução nas pregas, sob o doente, nos elétrodos e na placa neutra.",
+    "Antes do bisturi elétrico: confirmar em voz alta, em equipa, que a pele está seca.",
+    "Olho e ouvido médio: nunca clorexidina.",
+    "Em zonas com cabelo a secagem pode demorar até 1 h.",
+    "Mucosas, feridas e queimados: só soluções aquosas.",
+    "Retirar resguardos e compressas encharcados antes de aplicar os campos."
+  ]
+}

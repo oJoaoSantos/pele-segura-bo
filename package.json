@@ -1,0 +1,12 @@
+{
+  "name": "pele-segura-bo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pele Segura BO: apoio à antissepsia da pele no Bloco Operatório (PWA).",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "start": "node scripts/servidor.mjs 5173",
+    "icones": "node scripts/gerar-icones.mjs"
+  }
+}

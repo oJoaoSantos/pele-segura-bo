@@ -1,0 +1,236 @@
+{
+  "versao": "1.0.0",
+  "dataRevisao": "2026-12-16",
+  "estadoRevisao": "Proposta para validação pelo GCL-PPCIRA",
+  "avisoLegal": "Esta aplicação é um lembrete digital da estratégia multimodal da OMS. Não substitui o protocolo do serviço, a Lista de Verificação de Segurança Cirúrgica (LVSC) nem o RCM de cada produto.",
+
+  "_comoLer": [
+    "Cada local tem uma lista de 'opcoes' por ordem de preferência.",
+    "O motor retira as opções que contêm um componente contraindicado pelas perguntas de segurança (ver 'contraindicacoes') ou proibido no local ('proibidos').",
+    "A primeira opção que sobra é a recomendação. Se não sobrar nenhuma, mostra-se 'semOpcao'.",
+    "Se 'opcoesEquivalentes' for true, qualquer opção que sobre é considerada antissético adequado.",
+    "Os tempos estão em segundos. 'tempoSeg' é o tempo por defeito; o RCM do produto prevalece."
+  ],
+
+  "antisseticos": {
+    "chd-alc": {
+      "nome": "Clorexidina 2% em álcool 70%",
+      "curto": "CHD 2% alcoólica",
+      "apresentacao": "Aplicador estéril de dose única",
+      "contem": ["chd", "alcool"],
+      "inflamavel": true,
+      "tipoTempo": "secagem",
+      "tempoSeg": 180,
+      "notaTempo": "Secagem mínima de 3 min em pele sem pelos; até 1 h em zonas com cabelo."
+    },
+    "pvpi-alc": {
+      "nome": "Iodopovidona (PVP-I) alcoólica",
+      "curto": "PVP-I alcoólica",
+      "apresentacao": "Aplicador estéril de dose única, se disponível",
+      "contem": ["iodo", "alcool"],
+      "inflamavel": true,
+      "tipoTempo": "secagem",
+      "tempoSeg": 180,
+      "notaTempo": "Secagem completa segundo o RCM (3 min por defeito)."
+    },
+    "chd-aq": {
+      "nome": "Clorexidina (CHD) aquosa",
+      "curto": "CHD aquosa",
+      "apresentacao": "Embalagem de dose única",
+      "contem": ["chd"],
+      "inflamavel": false,
+      "tipoTempo": "contacto",
+      "tempoSeg": 120,
+      "notaTempo": "Tempo de contacto do RCM (2 min por defeito)."
+    },
+    "pvpi-aq": {
+      "nome": "Iodopovidona (PVP-I) aquosa",
+      "curto": "PVP-I aquosa",
+      "apresentacao": "Embalagem de dose única",
+      "contem": ["iodo"],
+      "inflamavel": false,
+      "tipoTempo": "contacto",
+      "tempoSeg": 120,
+      "notaTempo": "Tempo de contacto do RCM (2 min por defeito)."
+    },
+    "pvpi-aq-5": {
+      "nome": "Iodopovidona (PVP-I) aquosa 5%",
+      "curto": "PVP-I aquosa 5%",
+      "apresentacao": "Solução oftálmica de dose única",
+      "contem": ["iodo"],
+      "inflamavel": false,
+      "tipoTempo": "contacto",
+      "tempoSeg": 120,
+      "notaTempo": "Contacto de 2 min por defeito."
+    }
+  },
+
+  "perguntas": [
+    { "id": "alergiaCHD",   "texto": "Alergia à clorexidina?" },
+    { "id": "alergiaIodo",  "texto": "Alergia ao iodo?" },
+    { "id": "alcoolContra", "texto": "Álcool contraindicado?" },
+    { "id": "O2",           "texto": "O₂ ou N₂O junto ao campo (cabeça e pescoço)?" }
+  ],
+
+  "contraindicacoes": {
+    "alergiaCHD":   { "exclui": "chd",    "alerta": "Alergia à clorexidina: a CHD foi excluída." },
+    "alergiaIodo":  { "exclui": "iodo",   "alerta": "Alergia ao iodo: a iodopovidona (PVP-I) nunca é sugerida." },
+    "alcoolContra": { "exclui": "alcool", "alerta": "Álcool contraindicado: só soluções aquosas." }
+  },
+
+  "locais": [
+    {
+      "id": "pele-integra",
+      "rotulo": "Pele íntegra",
+      "detalhe": "maioria das cirurgias",
+      "tipo": "antissetico",
+      "proibidos": [],
+      "opcoesEquivalentes": false,
+      "opcoes": [
+        { "quando": "Sem contraindicações", "antissetico": "chd-alc",  "porque": "Maior eficácia e efeito residual de várias horas.", "fontes": ["DGS2015", "NICE2020", "OMS2018"] },
+        { "quando": "Alergia à clorexidina", "antissetico": "pvpi-alc", "porque": "Alternativa quando a clorexidina está contraindicada.", "fontes": ["NICE2020", "OMS2018"] },
+        { "quando": "Álcool contraindicado", "antissetico": "chd-aq",   "porque": "Álcool contraindicado: a CHD aquosa mantém o efeito residual.", "fontes": ["NICE2020"] },
+        { "quando": "Álcool e clorexidina contraindicados", "antissetico": "pvpi-aq",  "porque": "Álcool e clorexidina contraindicados: última opção.", "fontes": ["NICE2020"] }
+      ]
+    },
+    {
+      "id": "mucosas",
+      "rotulo": "Mucosas",
+      "detalhe": "ginecologia, urologia, ORL",
+      "tipo": "antissetico",
+      "proibidos": ["alcool"],
+      "opcoesEquivalentes": true,
+      "opcoes": [
+        { "antissetico": "chd-aq",  "porque": "O álcool lesa as mucosas: usar solução aquosa.", "fontes": ["NICE2020", "OMS2018"] },
+        { "antissetico": "pvpi-aq", "porque": "O álcool lesa as mucosas: usar solução aquosa.", "fontes": ["NICE2020", "OMS2018"] }
+      ]
+    },
+    {
+      "id": "olho",
+      "rotulo": "Olho",
+      "detalhe": "oftalmologia",
+      "tipo": "antissetico",
+      "proibidos": ["chd", "alcool"],
+      "opcoesEquivalentes": false,
+      "opcoes": [
+        { "antissetico": "pvpi-aq-5", "porque": "A clorexidina lesa a córnea.", "fontes": ["NICE2020"] }
+      ]
+    },
+    {
+      "id": "ouvido-medio",
+      "rotulo": "Ouvido médio",
+      "detalhe": "otologia, tímpano perfurado",
+      "tipo": "antissetico",
+      "proibidos": ["chd", "alcool"],
+      "opcoesEquivalentes": false,
+      "opcoes": [
+        { "antissetico": "pvpi-aq", "porque": "A clorexidina é ototóxica.", "fontes": ["NICE2020"] }
+      ]
+    },
+    {
+      "id": "meninges",
+      "rotulo": "Meninges expostas",
+      "detalhe": "neurocirurgia",
+      "tipo": "antissetico",
+      "proibidos": ["chd", "alcool"],
+      "opcoesEquivalentes": false,
+      "notaLocal": "Seguir o protocolo da especialidade.",
+      "opcoes": [
+        { "antissetico": "pvpi-aq", "porque": "Evitar a clorexidina (neurotoxicidade). Usar PVP-I e seguir o protocolo da especialidade.", "fontes": ["NICE2020"] }
+      ]
+    },
+    {
+      "id": "pele-nao-integra",
+      "rotulo": "Pele não íntegra",
+      "detalhe": "feridas, queimados",
+      "tipo": "antissetico",
+      "proibidos": ["alcool"],
+      "opcoesEquivalentes": true,
+      "opcoes": [
+        { "antissetico": "chd-aq",  "porque": "O álcool agride os tecidos: usar solução aquosa.", "fontes": ["NICE2020"] },
+        { "antissetico": "pvpi-aq", "porque": "O álcool agride os tecidos: usar solução aquosa.", "fontes": ["NICE2020"] }
+      ]
+    },
+    {
+      "id": "recem-nascido",
+      "rotulo": "Recém-nascido",
+      "detalhe": "ou prematuro",
+      "tipo": "caso-a-caso",
+      "proibidos": [],
+      "orientacoes": [
+        "Decidir caso a caso com o enfermeiro responsável e a equipa.",
+        "Usar o volume mínimo de solução.",
+        "Retirar o excesso de solução.",
+        "Vigiar queimaduras químicas."
+      ],
+      "opcoes": []
+    },
+    {
+      "id": "outro",
+      "rotulo": "Outro",
+      "detalhe": "consultar o protocolo",
+      "tipo": "protocolo",
+      "proibidos": [],
+      "orientacoes": ["Local não previsto na app: seguir o protocolo do serviço."],
+      "opcoes": []
+    }
+  ],
+
+  "semOpcao": {
+    "mensagem": "Sem opção segura na app: contactar o enfermeiro responsável e seguir o protocolo."
+  },
+
+  "modificadores": {
+    "o2ComAlcool": {
+      "condicao": "Pergunta O2 = Sim e antissético inflamável",
+      "alerta": "Alerta reforçado de incêndio: O₂ ou N₂O junto ao campo com antissético alcoólico. Confirmar a secagem completa antes dos campos e do bisturi elétrico.",
+      "tempoExtraSeg": 60,
+      "aplicarAoTempoAlvo": true
+    },
+    "pelos": {
+      "rotulo": "+1 min (pelos)",
+      "tempoExtraSeg": 60,
+      "nota": "Em zonas com cabelo, a secagem pode demorar até 1 h."
+    }
+  },
+
+  "tecnica": [
+    { "titulo": "Fricção com movimentos de vaivém", "detalhe": "Durante o tempo do RCM (habitualmente ≥ 30 s)." },
+    { "titulo": "Do local da incisão para a periferia", "detalhe": "Do limpo para o contaminado: umbigo, períneo e estomas por último. Preparar uma área ampla." },
+    { "titulo": "Sem acumulação de solução", "detalhe": "Pregas, umbigo, sob o doente, sob torniquetes, elétrodos e placa neutra. Usar resguardos que se retiram antes dos campos." },
+    { "titulo": "Secagem natural", "detalhe": "Não secar com compressa nem abanar." }
+  ],
+
+  "incendio": {
+    "aplicaA": "Antisséticos alcoólicos (inflamavel = true)",
+    "triangulo": [
+      { "elemento": "Combustível", "exemplos": "Vapores de álcool, campos, cabelo" },
+      { "elemento": "Oxidante",    "exemplos": "O₂ ou N₂O, sobretudo na cabeça e pescoço" },
+      { "elemento": "Ignição",     "exemplos": "Bisturi elétrico, laser, fonte de luz" }
+    ],
+    "mecanismo": "Os vapores ficam retidos sob os campos se a pele não estiver seca (Apfelbaum et al., 2013).",
+    "regra": "Não aplicar campos nem ativar o bisturi elétrico antes do fim da secagem. Confirmar verbalmente em equipa (cirurgião e anestesista)."
+  },
+
+  "confirmacaoVerbal": [
+    { "titulo": "Pele visivelmente seca", "detalhe": "Sem brilho nem solução nas pregas" },
+    { "titulo": "Material encharcado retirado", "detalhe": "Compressas, lençóis, resguardos" },
+    { "titulo": "Equipa informada antes do bisturi elétrico", "detalhe": "Cirurgião e anestesista" }
+  ],
+
+  "checklist": [
+    "Clorexidina alcoólica por defeito (ou alternativa indicada pela app)",
+    "Local confirmado",
+    "Centro → periferia, sem acumulação",
+    "Aplicador de dose única",
+    "Seco antes dos campos e do bisturi",
+    "Registado"
+  ],
+
+  "fontes": {
+    "DGS2015":   "Direção-Geral da Saúde (2022). Norma 020/2015, \"Feixe de Intervenções\" de Prevenção da Infeção do Local Cirúrgico.",
+    "NICE2020":  "NICE (2020). Surgical site infections: prevention and treatment (NG125).",
+    "OMS2018":   "OMS (2018). Global guidelines for the prevention of surgical site infection, 2nd ed.",
+    "APF2013":   "Apfelbaum, J. L., et al. (2013). Practice advisory for the prevention and management of operating room fires. Anesthesiology, 118(2), 271–290."
+  }
+}
