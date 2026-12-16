@@ -54,7 +54,7 @@ export default {
       <div class="duas">
         <section class="card" aria-labelledby="t-lemb"><h2 id="t-lemb">Lembrete do dia</h2><p style="margin:0">${esc(lembreteDoDia(ctx, ontem))}</p></section>
         <section class="card" aria-labelledby="t-hoje"><h2 id="t-hoje">Hoje nesta sala</h2>${lista}
-          ${prep ? linhaEstado(null, 'Em curso', prep.horaAplicacao ? `Aplicado às ${hhmm(prep.horaAplicacao)}` : '—') : ''}</section>
+          ${prep ? linhaEstado(null, 'Em curso', prep.horaAplicacao ? `Aplicado às ${hhmm(prep.horaAplicacao)} · continuar` : 'Continuar a preparação', '#/preparar') : ''}</section>
       </div>
       ${RODAPE}`;
   },

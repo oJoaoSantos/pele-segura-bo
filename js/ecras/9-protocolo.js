@@ -17,12 +17,28 @@ export default {
         <td>${A[o.antissetico].tipoTempo === 'secagem' ? 'Secagem' : 'Contacto'} ${mmss(A[o.antissetico].tempoSeg)}</td></tr>`).join('');
     }).join('');
 
+    // Telemóvel: a mesma tabela em cartões, um por local (a tabela não cabe).
+    const nunca = (l) => l.proibidos.length ? `<span class="tag nc">Nunca: ${l.proibidos.map((p) => ({ chd: 'CHD', alcool: 'álcool', iodo: 'iodo' }[p])).join(', ')}</span>` : '';
+    const cartoes = regras.locais.map((l) => `
+      <section class="local-protocolo" aria-label="${esc(l.rotulo)}">
+        <h3>${esc(l.rotulo)} <small>${esc(l.detalhe)}</small></h3>${nunca(l)}
+        ${l.opcoes.length ? l.opcoes.map((o, i) => {
+          const a = A[o.antissetico];
+          return `<div class="opcao">
+            <div class="opcao-topo"><b>${l.opcoesEquivalentes && i > 0 ? 'ou ' : ''}${esc(a.nome)}</b>
+              <span class="opcao-tempo">${a.tipoTempo === 'secagem' ? 'Secagem' : 'Contacto'} ${mmss(a.tempoSeg)}</span></div>
+            ${o.quando ? `<small class="quando">${esc(o.quando)}</small>` : ''}${a.inflamavel ? ' <span class="tag nc">Inflamável</span>' : ''}
+            <p>${esc(o.porque)}</p></div>`;
+        }).join('') : `<p class="opcao">${(l.orientacoes ?? []).map(esc).join('<br>')}</p>`}
+      </section>`).join('');
+
     const mod = regras.modificadores;
     return `${cabecalho(ctx, { titulo: 'Protocolo', sub: `Regras v${esc(regras.versao)} · revistas em ${esc(regras.dataRevisao.split('-').reverse().join('/'))} · ${esc(regras.estadoRevisao)}` })}
       <div class="fire" role="note"><b>Aviso.</b> ${esc(regras.avisoLegal)}</div>
 
       <section class="card" aria-labelledby="t-tab"><h2 id="t-tab">Tabela de decisão</h2>
-        <div class="tabela"><table>
+        <div class="so-movel">${cartoes}</div>
+        <div class="tabela so-pc"><table>
           <thead><tr><th scope="col">Local ou situação</th><th scope="col">Antissético</th><th scope="col">Porquê</th><th scope="col">Tempo</th></tr></thead>
           <tbody>${linhas}</tbody></table></div></section>
 

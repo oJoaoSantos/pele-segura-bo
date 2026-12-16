@@ -26,10 +26,13 @@ export function caixa({ id, titulo, detalhe = '', marcado = false, auto = false 
 }
 
 /** Linha só de leitura com caixa marcada/não marcada/cruz. */
-export function linhaEstado(estado, titulo, detalhe = '') {
+export function linhaEstado(estado, titulo, detalhe = '', href = null) {
   const cls = estado === true ? 'on' : estado === false ? 'x' : '';
   const sr = estado === true ? 'Conforme. ' : estado === false ? 'Não conforme. ' : '';
-  return `<div class="li"><span class="cb ${cls}" aria-hidden="true"></span><div><span class="sr">${sr}</span>${titulo}${detalhe ? `<small>${detalhe}</small>` : ''}</div></div>`;
+  const corpo = `<span class="cb ${cls}" aria-hidden="true"></span><div><span class="sr">${sr}</span>${titulo}${detalhe ? `<small>${detalhe}</small>` : ''}</div>`;
+  return href
+    ? `<a class="li ligacao" href="${href}">${corpo}<span class="seta" aria-hidden="true">›</span></a>`
+    : `<div class="li">${corpo}</div>`;
 }
 
 // Ícones da barra inferior: traço de 2 px (cor e espessura no CSS).
