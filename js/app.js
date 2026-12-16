@@ -175,7 +175,26 @@ async function arrancar() {
   verificarSecagem();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker:', e));
+    // Quando uma versão nova toma conta da página, recarrega uma vez para a mostrar.
+    // (Na primeira instalação não há versão anterior, por isso não recarrega.)
+    const tinhaVersao = !!navigator.serviceWorker.controller;
+    let recarregou = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!tinhaVersao || recarregou) return;
+      recarregou = true;
+      sessionStorage.setItem('psbo-atualizada', '1');
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      // Procurar atualizações sempre que a app volta a ficar visível.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    }).catch((e) => console.warn('Service worker:', e));
+  }
+  if (sessionStorage.getItem('psbo-atualizada')) {
+    sessionStorage.removeItem('psbo-atualizada');
+    ctx.toast('App atualizada para a versão mais recente');
   }
 }
 

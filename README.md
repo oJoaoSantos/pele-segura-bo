@@ -62,7 +62,7 @@ git push -u origin main
 
 Depois, em *Settings → Pages*, escolher *Deploy from a branch → main → / (root)*. O endereço fica `https://<utilizador>.github.io/pele-segura-bo/`.
 
-**Ao publicar uma alteração**, mudar `VERSAO` no início do `sw.js` (por exemplo, `psbo-v1.0.1`) para os dispositivos descarregarem a nova versão.
+**Ao publicar uma alteração**, mudar `VERSAO` no início do `sw.js` (por exemplo, `psbo-v1.0.8`). A app deteta a versão nova quando volta a ser aberta e recarrega sozinha, mostrando o aviso "App atualizada para a versão mais recente".
 
 ## Rever as regras clínicas (GCL-PPCIRA)
 
